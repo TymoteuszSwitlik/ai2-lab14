@@ -1,0 +1,41 @@
+<h2>Dodaj osobę</h2>
+
+@if (error) {
+  <p style="color:red">Błąd zapisu danych.</p>
+}
+
+<form>
+  <label>
+    Imię:
+    <input type="text" [(ngModel)]="person.firstName" name="firstName">
+  </label><br><br>
+
+  <label>
+    Nazwisko:
+    <input type="text" [(ngModel)]="person.familyName" name="familyName">
+  </label><br><br>
+
+  <label>
+    Wiek:
+    <input type="number" [(ngModel)]="person.age" name="age">
+  </label><br><br>
+
+  <label>
+    Miasto:
+    <input type="text" [(ngModel)]="person.address.city" name="city">
+  </label><br><br>
+
+  <label>
+    Ulica:
+    <input type="text" [(ngModel)]="person.address.street" name="street">
+  </label><br><br>
+
+  <label>
+    Kod pocztowy:
+    <input type="text" [(ngModel)]="person.address.postCode" name="postCode">
+  </label><br><br>
+
+  <button type="button" (click)="save()" [disabled]="saving">
+    Zapisz
+  </button>
+</form>

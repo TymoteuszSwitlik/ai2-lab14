@@ -1,0 +1,29 @@
+@if (loading) {
+  <p>Ładowanie danych...</p>
+} @else if (error) {
+  <p>Błąd pobierania danych.</p>
+} @else {
+  <ul>
+    @for (person of persons; track person.id) {
+      <li>
+        {{ person.firstName }} {{ person.familyName }}
+        ({{ person.age }} lat)
+
+
+        |
+        <a [routerLink]="['/details', person.id]">szczegóły</a>
+
+        |
+        <a [routerLink]="['/edit', person.id]">edytuj</a>
+
+        |
+        <a href="#" (click)="delete(person.id); $event.preventDefault()">
+          usuń
+        </a>
+      </li>
+    } @empty {
+      <li>Brak danych w bazie</li>
+    }
+
+  </ul>
+}

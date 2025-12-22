@@ -1,0 +1,14 @@
+/* Globalne tło aplikacji */
+body {
+  margin: 0;
+  background-color: #f4f7f6;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Główny kontener */
+main {
+  padding: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  margin-top: 90px; /* miejsce na fixed navbar */
+}
