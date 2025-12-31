@@ -4,10 +4,19 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PersonService } from '../personService/person-service';
 import { Person } from '../personService/person.model';
 
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
   selector: 'app-add-person',
   standalone: true,
-  imports: [FormsModule],
+  imports: [
+    FormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule
+  ],
   templateUrl: './add-person.html',
   styleUrl: './add-person.css',
 })
@@ -35,14 +44,18 @@ export class AddPerson implements OnInit {
   }
 
   save(): void {
-    if (this.editId) {
-      this.service.update(this.editId, this.person).subscribe(() => {
-        this.router.navigate(['/']);
-      });
-    } else {
-      this.service.add(this.person).subscribe(() => {
-        this.router.navigate(['/']);
-      });
-    }
+    this.saving = true;
+
+    const req = this.editId
+      ? this.service.update(this.editId, this.person)
+      : this.service.add(this.person);
+
+    req.subscribe({
+      next: () => this.router.navigate(['/']),
+      error: () => {
+        this.error = true;
+        this.saving = false;
+      }
+    });
   }
 }

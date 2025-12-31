@@ -3,10 +3,17 @@ import { RouterModule } from '@angular/router';
 import { PersonService } from '../personService/person-service';
 import { Person } from '../personService/person.model';
 
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
   selector: 'app-list',
   standalone: true,
-  imports: [RouterModule],
+  imports: [
+    RouterModule,
+    MatCardModule,
+    MatButtonModule
+  ],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })
@@ -31,8 +38,7 @@ export class List implements OnInit {
         this.persons = data;
         this.loading = false;
       },
-      error: err => {
-        console.error('Błąd pobierania danych', err);
+      error: () => {
         this.error = true;
         this.loading = false;
       }
@@ -43,12 +49,8 @@ export class List implements OnInit {
     if (!id) return;
 
     this.personService.delete(id).subscribe({
-      next: () => {
-        this.loadPersons(); // 🔁 odśwież listę po usunięciu
-      },
-      error: err => {
-        console.error('Błąd usuwania', err);
-      }
+      next: () => this.loadPersons(),
+      error: err => console.error('Błąd usuwania', err)
     });
   }
 }

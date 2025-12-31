@@ -1,41 +1,48 @@
-<h2>Dodaj osobę</h2>
+<h2>{{ editId ? 'Edytuj osobę' : 'Dodaj osobę' }}</h2>
 
 @if (error) {
   <p style="color:red">Błąd zapisu danych.</p>
 }
 
 <form>
-  <label>
-    Imię:
-    <input type="text" [(ngModel)]="person.firstName" name="firstName">
-  </label><br><br>
 
-  <label>
-    Nazwisko:
-    <input type="text" [(ngModel)]="person.familyName" name="familyName">
-  </label><br><br>
+  <mat-form-field appearance="outline">
+    <mat-label>Imię</mat-label>
+    <input matInput [(ngModel)]="person.firstName" name="firstName">
+  </mat-form-field>
 
-  <label>
-    Wiek:
-    <input type="number" [(ngModel)]="person.age" name="age">
-  </label><br><br>
+  <mat-form-field appearance="outline">
+    <mat-label>Nazwisko</mat-label>
+    <input matInput [(ngModel)]="person.familyName" name="familyName">
+  </mat-form-field>
 
-  <label>
-    Miasto:
-    <input type="text" [(ngModel)]="person.address.city" name="city">
-  </label><br><br>
+  <mat-form-field appearance="outline">
+    <mat-label>Wiek</mat-label>
+    <input matInput type="number" [(ngModel)]="person.age" name="age">
+  </mat-form-field>
 
-  <label>
-    Ulica:
-    <input type="text" [(ngModel)]="person.address.street" name="street">
-  </label><br><br>
+  <mat-form-field appearance="outline">
+    <mat-label>Miasto</mat-label>
+    <input matInput [(ngModel)]="person.address.city" name="city">
+  </mat-form-field>
 
-  <label>
-    Kod pocztowy:
-    <input type="text" [(ngModel)]="person.address.postCode" name="postCode">
-  </label><br><br>
+  <mat-form-field appearance="outline">
+    <mat-label>Ulica</mat-label>
+    <input matInput [(ngModel)]="person.address.street" name="street">
+  </mat-form-field>
 
-  <button type="button" (click)="save()" [disabled]="saving">
+  <mat-form-field appearance="outline">
+    <mat-label>Kod pocztowy</mat-label>
+    <input matInput [(ngModel)]="person.address.postCode" name="postCode">
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    (click)="save()"
+    [disabled]="saving">
     Zapisz
   </button>
+
 </form>

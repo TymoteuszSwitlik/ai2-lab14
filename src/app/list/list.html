@@ -1,29 +1,58 @@
+<h2>Lista osób</h2>
+
 @if (loading) {
   <p>Ładowanie danych...</p>
+
 } @else if (error) {
   <p>Błąd pobierania danych.</p>
+
 } @else {
-  <ul>
-    @for (person of persons; track person.id) {
-      <li>
-        {{ person.firstName }} {{ person.familyName }}
-        ({{ person.age }} lat)
 
+  <button mat-raised-button color="primary" routerLink="/add">
+    Dodaj nową osobę
+  </button>
 
-        |
-        <a [routerLink]="['/details', person.id]">szczegóły</a>
+  <br><br>
 
-        |
-        <a [routerLink]="['/edit', person.id]">edytuj</a>
+  @if (persons.length === 0) {
+    <p>Brak danych w bazie</p>
+  } @else {
 
-        |
-        <a href="#" (click)="delete(person.id); $event.preventDefault()">
-          usuń
-        </a>
-      </li>
-    } @empty {
-      <li>Brak danych w bazie</li>
-    }
+    <div class="cards">
+      @for (person of persons; track person.id) {
 
-  </ul>
+        <mat-card class="person-card">
+
+          <mat-card-title>
+            {{ person.firstName }} {{ person.familyName }}
+          </mat-card-title>
+
+          <mat-card-content>
+            Wiek: {{ person.age }} lat
+          </mat-card-content>
+
+          <div class="actions">
+
+            <button mat-button color="primary"
+                    [routerLink]="['/details', person.id]">
+              Szczegóły
+            </button>
+
+            <button mat-button color="accent"
+                    [routerLink]="['/edit', person.id]">
+              Edytuj
+            </button>
+
+            <button mat-button color="warn"
+                    (click)="delete(person.id!)">
+              Usuń
+            </button>
+
+          </div>
+
+        </mat-card>
+
+      }
+    </div>
+  }
 }

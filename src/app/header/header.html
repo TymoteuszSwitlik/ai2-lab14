@@ -1,10 +1,13 @@
-<header class="navbar">
-  <nav>
-    <span routerLink="/">{{title()}} - list</span>
+<mat-toolbar color="primary" class="topbar">
 
+  <span class="title" routerLink="/">
+    {{ title() }} – list
+  </span>
 
-    <ul>
-      <li routerLink="/add">Add</li>
-    </ul>
-  </nav>
-</header>
+  <span class="spacer"></span>
+
+  <button mat-button routerLink="/add">
+    Add
+  </button>
+
+</mat-toolbar>

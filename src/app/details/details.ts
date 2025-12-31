@@ -3,10 +3,19 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { PersonService } from '../personService/person-service';
 import { Person } from '../personService/person.model';
 
+import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatButtonModule } from '@angular/material/button';
+
 @Component({
   selector: 'app-details',
   standalone: true,
-  imports: [RouterModule],
+  imports: [
+    RouterModule,
+    MatCardModule,
+    MatDividerModule,
+    MatButtonModule
+  ],
   templateUrl: './details.html',
   styleUrl: './details.css',
 })
